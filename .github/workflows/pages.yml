@@ -1,0 +1,36 @@
+name: Publica site-ul
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicare.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: pagini
+        uses: actions/configure-pages@v6
+      # Facebook si Google cer adrese complete; aici se afla adresa reala a site-ului
+      - name: Pune adresa site-ului in pagina
+        env:
+          BAZA: ${{ steps.pagini.outputs.base_url }}
+        run: bash unelte/adresa.sh "$BAZA"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - id: publicare
+        uses: actions/deploy-pages@v5
