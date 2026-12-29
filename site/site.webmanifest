@@ -1,0 +1,22 @@
+{
+ "name": "Wild Rabbit Barbershop",
+ "short_name": "Wild Rabbit",
+ "lang": "ro",
+ "start_url": "./",
+ "scope": "./",
+ "display": "browser",
+ "background_color": "#ff4713",
+ "theme_color": "#ff4713",
+ "icons": [
+  {
+   "src": "assets/brand/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/brand/apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  }
+ ]
+}
