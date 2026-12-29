@@ -1,0 +1,7 @@
+.playwright-cli/
+.impeccable/
+.claude/
+# notite de lucru, raman doar local
+PRODUCT.md
+DESIGN.md
+DE-CONFIRMAT.md
